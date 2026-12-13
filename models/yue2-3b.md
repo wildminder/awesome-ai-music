@@ -26,7 +26,7 @@ YuE2 is the second-generation open music generation model from the m-a-p (Multim
 - YuE2 Trainer | Trainer | https://github.com/Starnodes2024/ComfyUI-YuE2-Trainer
 - ComfyUI Weights | Weights | https://huggingface.co/Comfy-Org/YuE2
 - IRA Merge | Weights | https://huggingface.co/goldhub/YuE2-3B-Ruach_Studio-IRA-Merge
-- RS First Wave | Weights | https://huggingface.co/goldhub/YuE2-RS-Finetunes
+- RS Finetunes | Weights | https://huggingface.co/goldhub/YuE2-RS-Finetunes
 - audio.cpp GGUF | GGUF | https://huggingface.co/audio-cpp/Yue2-3B-GGUF
 - Realaudio Tokenizer | Tokenizer | https://huggingface.co/drbaph/yue2-mothersuperior-realaudio-tokenizer-comfyui
 - YuE2gen Studio | Web UI | https://github.com/dynamohum/YuE2gen-studio
@@ -38,9 +38,9 @@ YuE2 is the second-generation open music generation model from the m-a-p (Multim
 - Earthdrone | LoRA | https://huggingface.co/TheMindExpansionNetwork/earthdrone_yue2_v1
 - Steps From Hell | LoRA | https://huggingface.co/monsterovich/yue2-steps-from-hell
 - Keygen Music | LoRA | https://huggingface.co/monsterovich/yue2-keygen-music-lora
-- 1980s Eurodisco | LoRA | https://huggingface.co/jamespetts/yue2-1980s-eurodisco-lora
-- 1980s Italo Disco | LoRA | https://huggingface.co/jamespetts/yue2-1980s-italo-disco-lora
-- 1980s Two-Tone Ska | LoRA | https://huggingface.co/jamespetts/yue2-1980s-two-tone-ska-lora
+- 1980s Eurodisco (deprecated) | LoRA | https://huggingface.co/jamespetts/yue2-1980s-eurodisco-lora
+- 1980s Italo Disco (deprecated) | LoRA | https://huggingface.co/jamespetts/yue2-1980s-italo-disco-lora
+- 1980s Two-Tone Ska (deprecated) | LoRA | https://huggingface.co/jamespetts/yue2-1980s-two-tone-ska-lora
 - Death Metal V1 | LoRA | https://huggingface.co/pduncan/YuE2_Deathmetalv1_lora
 - J-Pop T4 | LoRA | https://huggingface.co/storagejuju/yue2-jpop-t4-lora
 - Billie (Voice) | LoRA | https://huggingface.co/HaileyStorm/sv-billie-yue2-lora
@@ -63,6 +63,7 @@ YuE2 is the second-generation open music generation model from the m-a-p (Multim
 - Raspy Rock-Soul | LoRA | https://huggingface.co/becausereasons/yue2-grvl-raspy-rock-soul
 - Particle Sliders | Concept slider | https://huggingface.co/ntc-ai/yue2-particle-sliders
 - Concept Sliders | ComfyUI node | https://github.com/mikkel/yue2-concept-sliders
+- VAE-RS x3 | VAE | https://huggingface.co/goldhub/YuE2-VAE-RS-x3
 - VAE Merge 0.666 | VAE | https://huggingface.co/Mothersuperior/YuE2-Vae-merge-0.666
 - Legacy VAE | VAE | https://huggingface.co/m-a-p/YuE2-Vae-legacy
 - YuE2 VAE | VAE | https://huggingface.co/m-a-p/YuE2-Vae

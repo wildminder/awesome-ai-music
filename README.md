@@ -21,6 +21,10 @@
 
 | Model | Music Gen | Input Modalities | Streaming | Languages | License |
 | :--- | :---: | :---: | :---: | :--- | :--- |
+| [ACE Music V1 Flash](#ace-music-v1-flash) | ✅ | text, lyrics | ✅ | 30 | ![ACE Music Flash][license-ace-music-flash] |
+| [Magenta RealTime 3](#magenta-realtime-3) | ✅ | live audio, text | ✅ | - | ![Apache 2.0][license-apache-2.0]<br>![CC BY 4.0][license-cc-by-4.0] |
+| [YuE2-RS-FTW 4.6B](#yue2-rs-ftw-4-6b) | ✅ | lyrics, style prompt | ❌ | 9 | ![CC BY-NC-SA 4.0][license-cc-by-nc-sa-4.0] |
+| [Humaneness Singing Voice 0.1 Alpha](#humaneness-singing-voice) | ✅ | text, MIDI, voice reference | ❌ | 5 plus wordless | ![CC BY 4.0][license-cc-by-4.0] |
 | [musicar-L](#musicar-l) | ✅ | MIDI prompt | ❌ | - | ![CC BY-NC-SA 4.0][license-cc-by-nc-sa-4.0] |
 | [WorldSonus](#worldsonus) | ❌ | video, text | ✅ | - | ![CC BY-NC 4.0][license-cc-by-nc-4.0] |
 | [Fermata 0.2B v1](#fermata-0-2b-v1) | ✅ | symbolic MIDI/MusicXML | ❌ | - | ![Apache 2.0][license-apache-2.0] |
@@ -41,6 +45,7 @@
 | [TinyMozart v2 85M](#tiny-mozart-v2-85m) | ✅ | unconditional | ❌ | - | ![Unknown][license-unknown] |
 | [ACE-Step 1.5](#ace-step-15) | ✅ | text | ❌ | 50+ | ![MIT][license-mit] |
 | [HeartMuLa](#heartmula) | ✅ | text | ❌ | zh/en/ja/ko/es | ![Apache 2.0][license-apache-2.0] |
+| [VibE-SVC2](#vibe-svc2) | ✅ | singing audio, style reference | ❌ | English | ![MIT][license-mit] |
 | [Zen Musician](#zen-musician) | ✅ | text | ❌ | English | ![Apache 2.0][license-apache-2.0] |
 | [Uni-MoE (Audio)](#uni-moe-audio) | ✅ | text | ❌ | - | ![Apache 2.0][license-apache-2.0] |
 | [Magenta Realtime](#magenta-realtime) | ✅ | text | ✅ | - | ![Apache 2.0][license-apache-2.0]<br>![CC BY 4.0][license-cc-by-4.0] |
@@ -49,6 +54,160 @@
 | [Music Flamingo](#music-flamingo) | ❌ | audio | ❌ | - | ![Apache 2.0][license-apache-2.0] |
 | [SoulX-Singer](#soulx-singer-music) | ✅ | text | ❌ | Zh/En/Yue | ![Apache 2.0][license-apache-2.0] |
 
+<!-- MODEL:ace-music-v1-flash.md -->
+<details id="ace-music-v1-flash">
+<summary>ACE Music V1 Flash</summary>
+
+### ACE Music V1 Flash
+
+**Description:** ACE Music V1 Flash is the local-inference edition of ACE Music v1, built from Qwen3.5-2B-Base restructured into a looped transformer: its 24 original layers are used as 32 in a prelude–recurrent block–coda layout, with the middle eight layers run twice per token by default. A plan, optional score in ABC notation and 25 music tokens per second come from the looped language model; a five-layer DSpark draft model proposes several tokens at once for speculative decoding; and a 2B DiT plus a convolutional decoder turn tokens into audio in overlapping 30.72-second windows, streaming the song while it is still being written. It produces up to ten minutes of 48 kHz stereo audio, sung in thirty languages or instrumental, from a description and optional lyrics, and can write an editable score first, follow user edits to that score, and cover a supplied song. First audio arrives in 4.4 s on an RTX 5090 and a 3:40 song finishes in 55 s; configurations exist for Apple silicon, NVIDIA, AMD, Vulkan and CPU down to an 8 GB GPU. Weights use the ACE Music v1 Flash Community License Agreement while the code and the Qwen-derived language model are Apache-2.0. The card reports the highest WildSongBench quality and prompt-adherence scores among open-weight systems at release.
+
+**Release Date:** December 11, 2026
+
+| Feature | Value |
+|---------|-------|
+| **Music Gen** | ✅ |
+| **Text To Music** | ✅ |
+| **Input Modalities** | text description, lyrics, optional ABC score, reference song for covers |
+| **Streaming** | ✅ |
+| **Languages** | 30 |
+| **License** | ![ACE Music Flash][license-ace-music-flash] |
+| **Architecture** | looped Qwen3.5-2B language model + DSpark draft model + 2B DiT + convolutional decoder |
+| **Sample Rate** | 48 kHz stereo |
+| **Duration** | up to 10 minutes |
+| **Time To First Audio** | 4.4 s on RTX 5090 |
+| **Editable Score** | ✅ |
+| **Cover Songs** | ✅ |
+| **Hardware** | 8 GB GPU minimum, Apple silicon / NVIDIA / AMD / Vulkan / CPU |
+| **Code License** | Apache-2.0 |
+
+**Features:** A looped transformer reuses eight middle layers twice so a 2B-class checkpoint has the effective depth of a larger model while still fitting on a laptop, paired with speculative drafting and a streaming DiT/decoder that starts audio within seconds and lets the score stay editable throughout generation.
+
+**Links:**
+[![HuggingFace][link-huggingface]](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)
+[![GitHub][link-github]](https://github.com/ACE-Music/ACE-Music-V1-Flash)
+[![HFSpaces][link-hfspaces]](https://huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash)
+[![Website][link-website]](https://acemusic.ai/acemusic-v1-flash/)
+
+
+<p align="center">· · · · · · · · · · · · · ·</p>
+</details>
+<!-- /MODEL:ace-music-v1-flash.md -->
+<!-- MODEL:magenta-realtime-3.md -->
+<details id="magenta-realtime-3">
+<summary>Magenta RealTime 3</summary>
+
+### Magenta RealTime 3
+
+**Description:** Magenta RealTime 3 (MRT3) is an open-weights live music model from Google DeepMind that continuously listens to an incoming audio stream — an instrument, a hummed melody or a DAW output — and plays a synchronized accompanying part while following text or audio style prompts and explicit role steering. Unlike its predecessors, which were controlled by MIDI or text/audio prompts, MRT3 is a full-duplex audio-to-audio model built around a 2.3B-parameter streaming encoder–decoder Transformer over discrete SpectroStream tokens: a 10-layer conditioning encoder reads the input audio together with MusicCoCa style embeddings and role tokens, a 10-layer temporal decoder attends to its own past output through sliding-window self-attention and attention sinks, and a 6-layer depth decoder emits the 12 RVQ tokens of each 25 Hz frame. It is trained with an 8-frame, 320 ms causal offset so generated audio lands in phase with the player without a click track, and uses decoder noise injection plus Distance-Aware Dropout to keep cross-attention to the live input from being drowned out by its own autoregressive history. Inference runs locally at one 40 ms frame per step on Apple Silicon through the open-source C++/MLX engine with an 8-bit quantized model and single-pass CFG distillation. Code is Apache-2.0 and weights CC BY 4.0, with additional Google usage terms.
+
+**Release Date:** December 8, 2026
+
+| Feature | Value |
+|---------|-------|
+| **Music Gen** | ✅ |
+| **Input Modalities** | live audio stream, text or audio style prompt, role steering |
+| **Streaming** | ✅ |
+| **Languages** | - |
+| **License** | ![Apache 2.0][license-apache-2.0]<br>![CC BY 4.0][license-cc-by-4.0] |
+| **Parameters** | 2.3B |
+| **Architecture** | streaming encoder–decoder Transformer over SpectroStream tokens with MusicCoCa style embeddings |
+| **Real Time** | ✅ |
+| **Audio To Music** | ✅ |
+| **Text To Music** | ✅ |
+| **Full Duplex** | yes |
+| **Frame Size** | 40 ms |
+| **Anticipation** | 320 ms causal offset, 8 frames |
+| **Context** | 2 s attention window, 40 s input history |
+| **Hardware** | Apple Silicon via C++/MLX engine, 8-bit quantized |
+| **Training Method** | Distance-Aware Dropout and decoder noise injection |
+
+**Features:** A genuinely full-duplex audio-to-audio live model: the conditioning encoder and streaming cross-attention let a 2.3B Transformer accompany arbitrary live audio rather than just follow MIDI or text, while a fixed 320 ms prediction offset and Distance-Aware Dropout solve latency and exposure bias without an external clock. Mechanistic analysis found separate internal oscillators tracking the model's own beat and its partner's beat in nearly orthogonal subspaces.
+
+**Links:**
+[![HuggingFace][link-huggingface]](https://huggingface.co/google/magenta-realtime-3)
+[![GitHub][link-github]](https://github.com/magenta/magenta-realtime)
+[![Blog][link-blog]](https://magenta.withgoogle.com/magenta-realtime-3)
+[![Demo][link-demo]](https://magenta.withgoogle.com/mrt3)
+[![arXiv][link-arxiv]](https://arxiv.org/abs/2508.04651)
+
+
+<p align="center">· · · · · · · · · · · · · ·</p>
+</details>
+<!-- /MODEL:magenta-realtime-3.md -->
+<!-- MODEL:yue2-rs-ftw-4-6b.md -->
+<details id="yue2-rs-ftw-4-6b">
+<summary>YuE2-RS-FTW 4.6B</summary>
+
+### YuE2-RS-FTW 4.6B
+
+**Description:** YuE2-RS-FTW 4.6B ("Full Tsunami Wave") is Ruach Studio's local lyrics-to-song model, grown from m-a-p's YuE2-3B rather than merely fine-tuned. Ten new layers are inserted after YuE2's original layers 2, 5, 7, 10, 13, 16, 19, 21, 24 and 27, each initialized as a copy of its neighbour with its output projection at zero, so at step zero the model sings exactly what the 3B sings; only the new layers learned in the first phase. Both the AR score tower and the NAR flow-matching sound tower were expanded, then the score half was finished with the score in its loss, the sound half on top of the frozen score tower, and finally the whole sound tower received a two-epoch polish on 571 hours of public tracks. Parameters grow from 3.63B to 4.64B and layers from 28 to 38 while all original weights are retained. Training ran on three RTX 3090s in a home studio from 11 to 30 November 2026, using 6,648 hours of Ruach Studio's Tsunami Wave set and its cleaned public subsets, with the full training vocabulary published. The v1 early-preview release provides BF16 safetensors in m-a-p's layout plus BF16, Q8_0 and Q6_K GGUF quants and ComfyUI weight pairs; Q8_0 is the recommended quant, measuring essentially no loss against BF16. Runs locally in Ruach Studio, ComfyUI or from the command line, with no account or credits. Weights are CC BY-NC-SA 4.0; the studio code is AGPL-3.0.
+
+**Release Date:** November 26, 2026
+
+| Feature | Value |
+|---------|-------|
+| **Music Gen** | ✅ |
+| **Singing Generation** | ✅ |
+| **Lyrics Support** | ✅ |
+| **Input Modalities** | style prompt, lyrics |
+| **Streaming** | ❌ |
+| **Languages** | English, Russian, Ukrainian, Chinese, Japanese, French, Italian, Greek, Portuguese |
+| **License** | ![CC BY-NC-SA 4.0][license-cc-by-nc-sa-4.0] |
+| **Parameters** | 4.64B |
+| **Base Model** | m-a-p/YuE2-3B |
+| **Architecture** | block-expanded 38-layer AR–NAR Mixture-of-Transformers with flow matching |
+| **Training Data** | 6,648 hours of Tsunami Wave set plus cleaned public subsets |
+| **Hardware** | 3x RTX 3090, 24 GB each |
+| **Formats** | BF16 safetensors, BF16 / Q8_0 / Q6_K GGUF, ComfyUI weight pairs |
+| **Recommended Quant** | Q8_0 |
+
+**Features:** Structural growth instead of a plain fine-tune: ten zero-initialized duplicate layers expand YuE2-3B from 28 to 38 layers without discarding any original weights, then both score and sound towers are trained in stages and the sound tower polished — yielding a 4.64B open song model with near-lossless GGUF quants for local hardware.
+
+**Links:**
+[![HuggingFace][link-huggingface]](https://huggingface.co/goldhub/YuE2-RS-FTW-4.6B)
+[![GitHub][link-github]](https://github.com/igrbible/Ruach_Studio)
+[![Website][link-website]](https://ftw.ruachstudio.art/)
+
+
+<p align="center">· · · · · · · · · · · · · ·</p>
+</details>
+<!-- /MODEL:yue2-rs-ftw-4-6b.md -->
+<!-- MODEL:humaneness-singing-voice.md -->
+<details id="humaneness-singing-voice">
+<summary>Humaneness Singing Voice 0.1 Alpha</summary>
+
+### Humaneness Singing Voice 0.1 Alpha
+
+**Description:** An open-weight model for unaccompanied solo singing from lyrics and performance directions, with an optional flattened note score and a short voice reference. Released by LAION on 18 November 2026 as the final full fine-tune of Humaneness Voice Large 1.7 Singing Experimental after three epochs and 4,776 updates; it loads on its own with no adapter or separate base checkpoint. The architecture is a MOSS Local Transformer with 4.13B trainable parameters and the MOSS Audio Tokenizer v2 with twelve codebooks per acoustic frame, trained on 203,767 recordings totaling 1,481 hours from LAION Synthetic Singing Voice. It sings in English, German, Dutch, French and Spanish, or wordlessly on syllables via `zxx`. Score conditioning is explicitly experimental: on a small paired evaluation strict frame-level pitch-and-time agreement was 7.73% with MIDI versus 6.72% without, and the model often sings a different tune, so outputs should not be treated as faithful renderings of a supplied score. Weights and documentation are CC BY 4.0; the bundled annotation code and external codec retain their own terms. Speech quality after this continuation was not measured — this release is focused on singing.
+
+**Release Date:** November 18, 2026
+
+| Feature | Value |
+|---------|-------|
+| **Music Gen** | ✅ |
+| **Singing Generation** | ✅ |
+| **Input Modalities** | text (lyrics, performance directions), optional MIDI score, optional voice reference |
+| **Streaming** | ❌ |
+| **Languages** | English, German, Dutch, French, Spanish, wordless |
+| **License** | ![CC BY 4.0][license-cc-by-4.0] |
+| **Parameters** | 4.13B trainable |
+| **Architecture** | MOSS Local Transformer + MOSS Audio Tokenizer v2, 12 codebooks per frame |
+| **Base Model** | laion/Humaneness-Voice-Large-1.7-Singing-Experimental |
+| **Training Data** | LAION Synthetic Singing Voice, 203,767 clips / 1,481 hours |
+| **Melody Control** | ✅ |
+| **Reference Audio** | ✅ |
+| **Accompaniment** | no (unaccompanied solo singing) |
+
+**Features:** Full fine-tune of a speech-derived MOSS Transformer into a standalone a cappella singing generator that accepts lyrics, delivery instructions, an optional voice-identity sample and an optional flat MIDI score in one prompt — paired with an unusually candid evaluation showing that score following is still experimental.
+
+**Links:**
+[![HuggingFace][link-huggingface]](https://huggingface.co/laion/Humaneness-Singing-Voice-0.1-Alpha)
+
+
+<p align="center">· · · · · · · · · · · · · ·</p>
+</details>
+<!-- /MODEL:humaneness-singing-voice.md -->
 <!-- MODEL:musicar-l.md -->
 <details id="musicar-l">
 <summary>musicar-L</summary>
@@ -310,7 +469,7 @@
 | YuE2 Trainer | ![Trainer][tool-type-trainer] | [![Starnodes2024][tool-author-starnodes2024]](https://github.com/Starnodes2024/ComfyUI-YuE2-Trainer) |
 | ComfyUI Weights | ![Weights][tool-type-weights] | [![Comfy-Org][tool-author-comfy-org]](https://huggingface.co/Comfy-Org/YuE2) |
 | IRA Merge | ![Weights][tool-type-weights] | [![goldhub][tool-author-goldhub]](https://huggingface.co/goldhub/YuE2-3B-Ruach_Studio-IRA-Merge) |
-| RS First Wave | ![Weights][tool-type-weights] | [![goldhub][tool-author-goldhub]](https://huggingface.co/goldhub/YuE2-RS-Finetunes) |
+| RS Finetunes | ![Weights][tool-type-weights] | [![goldhub][tool-author-goldhub]](https://huggingface.co/goldhub/YuE2-RS-Finetunes) |
 | audio.cpp GGUF | ![GGUF][tool-type-gguf] | [![audio-cpp][tool-author-audio-cpp]](https://huggingface.co/audio-cpp/Yue2-3B-GGUF) |
 | Realaudio Tokenizer | ![Tokenizer][tool-type-tokenizer] | [![drbaph][tool-author-drbaph]](https://huggingface.co/drbaph/yue2-mothersuperior-realaudio-tokenizer-comfyui) |
 | YuE2gen Studio | ![Web UI][tool-type-web-ui] | [![dynamohum][tool-author-dynamohum]](https://github.com/dynamohum/YuE2gen-studio) |
@@ -322,9 +481,9 @@
 | Earthdrone | ![LoRA][tool-type-lora] | [![TheMindExpansionNetwork][tool-author-themindexpansionnetwork]](https://huggingface.co/TheMindExpansionNetwork/earthdrone_yue2_v1) |
 | Steps From Hell | ![LoRA][tool-type-lora] | [![monsterovich][tool-author-monsterovich]](https://huggingface.co/monsterovich/yue2-steps-from-hell) |
 | Keygen Music | ![LoRA][tool-type-lora] | [![monsterovich][tool-author-monsterovich]](https://huggingface.co/monsterovich/yue2-keygen-music-lora) |
-| 1980s Eurodisco | ![LoRA][tool-type-lora] | [![jamespetts][tool-author-jamespetts]](https://huggingface.co/jamespetts/yue2-1980s-eurodisco-lora) |
-| 1980s Italo Disco | ![LoRA][tool-type-lora] | [![jamespetts][tool-author-jamespetts]](https://huggingface.co/jamespetts/yue2-1980s-italo-disco-lora) |
-| 1980s Two-Tone Ska | ![LoRA][tool-type-lora] | [![jamespetts][tool-author-jamespetts]](https://huggingface.co/jamespetts/yue2-1980s-two-tone-ska-lora) |
+| 1980s Eurodisco (deprecated) | ![LoRA][tool-type-lora] | [![jamespetts][tool-author-jamespetts]](https://huggingface.co/jamespetts/yue2-1980s-eurodisco-lora) |
+| 1980s Italo Disco (deprecated) | ![LoRA][tool-type-lora] | [![jamespetts][tool-author-jamespetts]](https://huggingface.co/jamespetts/yue2-1980s-italo-disco-lora) |
+| 1980s Two-Tone Ska (deprecated) | ![LoRA][tool-type-lora] | [![jamespetts][tool-author-jamespetts]](https://huggingface.co/jamespetts/yue2-1980s-two-tone-ska-lora) |
 | Death Metal V1 | ![LoRA][tool-type-lora] | [![pduncan][tool-author-pduncan]](https://huggingface.co/pduncan/YuE2_Deathmetalv1_lora) |
 | J-Pop T4 | ![LoRA][tool-type-lora] | [![storagejuju][tool-author-storagejuju]](https://huggingface.co/storagejuju/yue2-jpop-t4-lora) |
 | Billie (Voice) | ![LoRA][tool-type-lora] | [![HaileyStorm][tool-author-haileystorm]](https://huggingface.co/HaileyStorm/sv-billie-yue2-lora) |
@@ -347,6 +506,7 @@
 | Raspy Rock-Soul | ![LoRA][tool-type-lora] | [![becausereasons][tool-author-becausereasons]](https://huggingface.co/becausereasons/yue2-grvl-raspy-rock-soul) |
 | Particle Sliders | ![Concept slider][tool-type-concept-slider] | [![ntc-ai][tool-author-ntc-ai]](https://huggingface.co/ntc-ai/yue2-particle-sliders) |
 | Concept Sliders | ![ComfyUI node][tool-type-comfyui-node] | [![mikkel][tool-author-mikkel]](https://github.com/mikkel/yue2-concept-sliders) |
+| VAE-RS x3 | ![VAE][tool-type-vae] | [![goldhub][tool-author-goldhub]](https://huggingface.co/goldhub/YuE2-VAE-RS-x3) |
 | VAE Merge 0.666 | ![VAE][tool-type-vae] | [![Mothersuperior][tool-author-mothersuperior]](https://huggingface.co/Mothersuperior/YuE2-Vae-merge-0.666) |
 | Legacy VAE | ![VAE][tool-type-vae] | [![m-a-p][tool-author-m-a-p]](https://huggingface.co/m-a-p/YuE2-Vae-legacy) |
 | YuE2 VAE | ![VAE][tool-type-vae] | [![m-a-p][tool-author-m-a-p]](https://huggingface.co/m-a-p/YuE2-Vae) |
@@ -1396,6 +1556,44 @@ Part of [ACEStep LoRAs](https://civitai.com/models/2416425/acestep-loras) — ge
 <p align="center">· · · · · · · · · · · · · ·</p>
 </details>
 <!-- /MODEL:heartmula.md -->
+<!-- MODEL:vibe-svc2.md -->
+<details id="vibe-svc2">
+<summary>VibE-SVC2</summary>
+
+### VibE-SVC2
+
+**Description:** VibE-SVC2 is a singing voice conversion framework from Korea University that changes *how* a sung line is performed while preserving its lyrics and melody. It offers two independently controlled style families: pitch styles (straight versus vibrato) and timbre styles (straight, belt, breathy and vocal fry). Building on VibE-SVC at Interspeech 2025, it adds an energy style converter that removes residual target-style information from the energy contour, and a zero-shot pitch-style converter called ZSP that mimics the style of a reference audio clip instead of a fixed style ID. Vibrato rate becomes an independent inference-time control, separate from the vibrato-extent scaling already available in VibE-SVC, and a Subharmonic Correction algorithm repairs F0 contours so vocal-fry samples can be converted into other timbres. The pipeline uses HuBERT-soft content features, RMVPE F0 extraction, a diffusion decoder and BigVGAN v2 at 24 kHz; pretrained pitch and timbre models are trained on VocalSet and the zero-shot converters on GTSinger English. The official implementation is MIT-licensed; reference checkpoints are hosted on a gated Hugging Face repository and also on Google Drive. This is a different project from the video-to-music model named VIBE.
+
+**Release Date:** 2026
+
+| Feature | Value |
+|---------|-------|
+| **Music Gen** | ✅ |
+| **Singing Generation** | ✅ |
+| **Voice Conversion** | ✅ |
+| **Input Modalities** | singing audio, target style ID or reference audio |
+| **Streaming** | ❌ |
+| **Languages** | English |
+| **License** | ![MIT][license-mit] |
+| **Architecture** | HuBERT-soft + RMVPE F0 + diffusion SVC decoder + BigVGAN v2 |
+| **Pitch Styles** | straight, vibrato |
+| **Timbre Styles** | straight, belt, breathy, vocal fry |
+| **Zero Shot Style** | yes (ZSP pitch-style converter) |
+| **Vibrato Control** | independent rate and extent scaling |
+| **Sample Rate** | 24 kHz |
+| **Training Data** | VocalSet, GTSinger English subset |
+| **Paper** | IEEE TASLP 2026, under review at time of release |
+
+**Features:** Fine-grained, independent control of pitch style and timbre style in singing voice conversion: an energy style converter and zero-shot ZSP converter improve style transfer, vibrato rate can be scaled separately from extent at inference time, and Subharmonic Correction makes vocal-fry sources convertible — combining these into a single framework that outperforms prior methods on objective and subjective evaluations.
+
+**Links:**
+[![GitHub][link-github]](https://github.com/castlechoi/VibE-SVC2)
+[![Demo][link-demo]](https://castlechoi.github.io/VibE-SVC2-demo/)
+
+
+<p align="center">· · · · · · · · · · · · · ·</p>
+</details>
+<!-- /MODEL:vibe-svc2.md -->
 <!-- MODEL:zen-musician.md -->
 <details id="zen-musician">
 <summary>Zen Musician</summary>
@@ -2056,17 +2254,18 @@ Community-maintained leaderboards for tracking and comparing music generation mo
 
 This list is continuously evolving. If you have any models to add or updates to suggest, please feel free to contribute! See [CONTRIBUTING.md](./CONTRIBUTING.md) for the template-driven workflow.
 
-*Last Updated: November 2026*
+*Last Updated: December 2026*
 
 <!-- MARKDOWN LINKS & IMAGES -->
+[license-ace-music-flash]: https://img.shields.io/badge/ACE_Music_Flash-orange?style=flat-square "ACE Music Flash"
+[license-apache-2.0]: https://img.shields.io/badge/Apache_2.0-green?style=flat-square&logo=apache "Apache 2.0"
+[license-cc-by-4.0]: https://img.shields.io/badge/CC_BY_4.0-green?style=flat-square&logo=creativecommons "CC BY 4.0"
 [license-cc-by-nc-sa-4.0]: https://img.shields.io/badge/CC_BY--NC--SA_4.0-orange?style=flat-square&logo=creativecommons "CC BY-NC-SA 4.0"
 [license-cc-by-nc-4.0]: https://img.shields.io/badge/CC_BY--NC_4.0-orange?style=flat-square&logo=creativecommons "CC BY-NC 4.0"
-[license-apache-2.0]: https://img.shields.io/badge/Apache_2.0-green?style=flat-square&logo=apache "Apache 2.0"
 [license-mit]: https://img.shields.io/badge/MIT-green?style=flat-square&logo=openldap "MIT"
 [license-minimax-community]: https://img.shields.io/badge/MiniMax_Comm-orange?style=flat-square "MiniMax Comm"
 [license-stability-ai]: https://img.shields.io/badge/Stability_AI-informational?style=flat-square&logo=stability "Stability AI"
 [license-unknown]: https://img.shields.io/badge/Unknown-lightgrey?style=flat-square "Unknown"
-[license-cc-by-4.0]: https://img.shields.io/badge/CC_BY_4.0-green?style=flat-square&logo=creativecommons "CC BY 4.0"
 [license-nvidia-noncommercial]: https://img.shields.io/badge/NVIDIA_NC-yellow?style=flat-square&logo=nvidia "NVIDIA NC"
 
 [link-blog]: https://img.shields.io/badge/Blog-post-blue?style=flat-square "Blog post"
