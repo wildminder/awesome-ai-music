@@ -665,7 +665,6 @@
 | Particle Sliders | ![Concept slider][tool-type-concept-slider] | [![ntc-ai][tool-author-ntc-ai]](https://huggingface.co/ntc-ai/minimax-music3-particle-sliders) |
 | Native Pack | ![GGUF][tool-type-gguf] | [![echomom][tool-author-echomom]](https://huggingface.co/echomom/echomom-minimax-music3-native) |
 | Composer 5.7B Distilled | ![Weights][tool-type-weights] | [![Mothersuperior][tool-author-mothersuperior]](https://huggingface.co/Mothersuperior/minimax-music3-composer-5.7b-distilled) |
-| Latent Refiner v0.10 | ![Refiner][tool-type-refiner] | [![BornSaint][tool-author-bornsaint]](https://huggingface.co/BornSaint/minimax-music3-latent-refiner-v0.10) |
 | Suno Reggae V1 | ![LoRA][tool-type-lora] | [![bghira][tool-author-bghira]](https://huggingface.co/bghira/minimax-music-suno-reggae-rank128-v1) |
 | Suno Reggae V2 | ![LoRA][tool-type-lora] | [![bghira][tool-author-bghira]](https://huggingface.co/bghira/minimax-music-suno-reggae-rank128-v2) |
 | Suno Reggae H3 | ![LoRA][tool-type-lora] | [![bghira][tool-author-bghira]](https://huggingface.co/bghira/minimaxh3-suno-reggae-rank128) |
@@ -1058,6 +1057,7 @@
 | Trance / Eurodance | ![LoRA][tool-type-lora] | [![SpaceGhost][tool-author-spaceghost]](https://huggingface.co/SpaceGhost/ace-step-1.5-trance-eurodance-lora) |
 | Ambient / Downtempo (XL SFT) | ![LoRA][tool-type-lora] | [![LouisAmas][tool-author-louisamas]](https://huggingface.co/LouisAmas/acestep-1.5-xl-sft-lora-ambient-downtempo) |
 | 90s Trance (XL SFT) | ![LoRA][tool-type-lora] | [![LouisAmas][tool-author-louisamas]](https://huggingface.co/LouisAmas/acestep-1.5-xl-sft-lora-90s-trance) |
+| Comfy LoRA Archive | ![LoRA][tool-type-lora] | [![annahahn][tool-author-annahahn]](https://huggingface.co/annahahn/ace-step-1.5-comfy-loras) |
 
 
 <p align="center">· · · · · · · · · · · · · ·</p>
@@ -1840,6 +1840,8 @@ Audio-language models (ALMs) — large audio-language and audio-reasoning specia
 
 | Model | Use Case | Input | Audio Length | Base Model | License |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [LvW-DeCrackle](#lvw-decrackle) | vinyl and tape restoration | stereo audio | streaming | custom | ![Apache 2.0][license-apache-2.0] |
+| [DeFormer](#deformer) | 12-stem source separation | stereo audio | full songs | custom DeFormer | ![CC BY-NC 4.0][license-cc-by-nc-4.0] |
 | [MuScriptor](#muscriptor) | multi-instrument music transcription | full-mix audio | long | custom Mirelo + Kyutai + IRCAM | ![CC BY-NC 4.0][license-cc-by-nc-4.0] |
 | [TinyMU](#tinymu) | music caption + QA | audio + text | short | from-scratch 229M | ![Unknown][license-unknown] |
 | [MuQ-Eval (A3a LoRA)](#muq-eval) | quality scoring | audio waveform | 10 s | MuQ-310M | ![MIT][license-mit] |
@@ -1851,6 +1853,89 @@ Audio-language models (ALMs) — large audio-language and audio-reasoning specia
 | [MusiLingo](#musilingo) | captioning + AQA | audio + text | short to long | Vicuna 7B + MERT | ![Unknown][license-unknown] |
 | [MU-LLaMA](#mu-llama) | music QA + captioning | audio + text | short | LLaMA-2 + MERT | ![MIT][license-mit] |
 
+<!-- MODEL:lvw-decrackle.md -->
+<details id="lvw-decrackle">
+<summary>LvW-DeCrackle</summary>
+
+### LvW-DeCrackle
+
+**Description:** LvW-DeCrackle is a small streaming audio-restoration model that removes clicks, crackle, surface noise, rumble and hiss from digitized records and tapes. At 313,505 parameters it is built for browsers rather than GPUs: it runs inside a Web Audio AudioWorklet from one JavaScript file with embedded fp16 weights and a hand-written WebAssembly SIMD kernel, adding 10.7 ms of latency at 48 kHz and using about 1.55% of one M4 core. The model is an STFT network — a 512-sample window with 256-sample hop at 48 kHz, 32 ERB band gains, a 3-tap complex deep filter on bins 0–63 and an optional 30 Hz rumble filter — feeding a causal convolution and two 128-unit GRUs; ONNX exports (fp32, fp16, int8) and a PyTorch reference are also provided. It powers the "Clean my rip" feature in the author's vinyl-player and cassette-deck projects. The author reports honestly that the release **failed its gate**: it beats a tuned median-filter declicker on real 78 rpm transfers (20.2 vs 86.7 clicks/min; input 29.7) and lowers the hiss floor, but misses the +6 dB synthetic SI-SDR target at +5.35 dB, and on 8 of 60 clean clips it alters the music more than allowed by taking quiet treble for hiss. The blind listening test has not been run yet. Trained on a 16 GB M4 Mac from CC-licensed music, CC0 vinyl noise and Freesound tape hiss; Apache-2.0.
+
+**Release Date:** December 17, 2026
+
+| Feature | Value |
+|---------|-------|
+| **Use Case** | vinyl and tape restoration — declick, crackle, surface noise, hiss and rumble removal |
+| **Input** | stereo 48 kHz audio |
+| **Output** | cleaned audio |
+| **Audio Length** | streaming, any length |
+| **Base Model** | custom lightweight STFT network |
+| **Parameters** | 313,505 |
+| **Architecture** | 512-sample STFT, 32 ERB band gains, 3-tap complex deep filter on bins 0-63, causal conv plus two 128-unit GRUs, optional 30 Hz rumble filter |
+| **Latency** | 10.7 ms at 48 kHz |
+| **Formats** | ONNX fp32 / fp16 / int8, AudioWorklet WebAssembly, PyTorch reference |
+| **Runtime** | 1.55% of one M4 core in Chromium AudioWorklet |
+| **Benchmark** | real 78 rpm clicks 29.7 to 20.2 per minute; synthetic SI-SDR gain +5.35 dB against a 6 dB gate |
+| **Training Data** | CC-licensed music, CC0 vinyl noise, Freesound tape hiss, synthetic damage |
+| **Weights License** | Apache-2.0 |
+| **Music Gen** | ❌ |
+| **Music Understanding** | ❌ |
+| **Streaming** | ✅ |
+| **Real Time** | ✅ |
+| **License** | ![Apache 2.0][license-apache-2.0] |
+
+**Features:** Fits a complete vinyl/tape restoration front-end into a 313K-parameter STFT network that runs in a browser AudioWorklet with WebAssembly SIMD at 10.7 ms latency and 1.55% of one CPU core — no server, no GPU, and a single JavaScript file with embedded weights.
+
+**Links:**
+[![HuggingFace][link-huggingface]](https://huggingface.co/Lucasgitguy-co/LvW-DeCrackle)
+[![GitHub][link-github]](https://github.com/Gitguy268/lvw-decrackle)
+
+
+<p align="center">· · · · · · · · · · · · · ·</p>
+</details>
+<!-- /MODEL:lvw-decrackle.md -->
+<!-- MODEL:deformer.md -->
+<details id="deformer">
+<summary>DeFormer</summary>
+
+### DeFormer
+
+**Description:** DeFormer is Meta FAIR's music source separation model that goes beyond the usual four-stem convention. Instead of isolating only drums, bass, vocals and a residual "other", it decomposes a stereo music recording into **12 instrument-family stems** — `drums`, `bass`, `vocals`, `piano`, `ac_guitar`, `e_guitar`, `wind`, `pitched_perc`, `keys`, `sitar`, `sfx` and `strings` — in one pass. It separates inside a shared latent space where the per-stem streams interact through time-frequency attention, and decodes every stem with a single shared decoder. Moving from 4 to 12 targets demands finer discrimination of sparse and timbrally entangled sources, which the paper addresses with extended cross-source interaction plus a training recipe adapted to sparse and skewed supervision. On the internal held-out set the paper model reaches 6.59 dB mean cSDR over 12 targets, 1.06 dB ahead of the closest of four retrained baselines, and a human study with domain-expert annotators reports a clear subjective gap in audio quality and adjacent-source bleeding. Four checkpoints are released: the paper model (155.8M), an adversarially fine-tuned paper model (155.8M), DeFormer-S (46.0M) and DeFormer-M (152.5M, 7.88 dB cSDR). Weights are gated on Hugging Face under CC BY-NC 4.0; the models run on 44.1 kHz stereo audio in 4-second windows with overlap-add for full songs.
+
+**Release Date:** December 16, 2026
+
+| Feature | Value |
+|---------|-------|
+| **Use Case** | 12-stem music source separation |
+| **Input** | stereo 44.1 kHz audio, 4-second windows |
+| **Output** | 12 instrument-family stems — drums, bass, vocals, piano, ac_guitar, e_guitar, wind, pitched_perc, keys, sitar, sfx, strings |
+| **Audio Length** | full songs via overlap-add |
+| **Base Model** | custom DeFormer latent separation model |
+| **Parameters** | 155.8M paper / 46.0M DeFormer-S / 152.5M DeFormer-M |
+| **Architecture** | shared latent space with time-frequency cross-stem attention and one shared decoder |
+| **Benchmark** | 6.59 dB mean cSDR on 12 stems, internal held-out; 7.88 dB DeFormer-M |
+| **Training Data** | artist-disjoint internal held-out set; MoisesDB evaluation |
+| **Weights License** | CC-BY-NC-4.0, gated on Hugging Face |
+| **Code License** | CC BY-NC 4.0 |
+| **Access** | gated |
+| **Music Gen** | ❌ |
+| **Music Understanding** | ✅ |
+| **Track Separation** | ✅ |
+| **Publication** | arXiv 2612.27220, ICLR 2027 |
+| **License** | ![CC BY-NC 4.0][license-cc-by-nc-4.0] |
+
+**Features:** Scales music source separation from the four-stem convention to 12 instrument-family stems in a single pass by separating in a shared latent space with time-frequency cross-stem attention, backed by a training recipe for sparse, skewed supervision and released as four checkpoints from 46M to 155.8M parameters.
+
+**Links:**
+[![HuggingFace][link-huggingface]](https://huggingface.co/facebook/DeFormer)
+[![GitHub][link-github]](https://github.com/facebookresearch/DeFormer)
+[![Paper][link-paper]](https://arxiv.org/abs/2612.27220)
+[![Website][link-website]](https://facebookresearch.github.io/DeFormer)
+
+
+<p align="center">· · · · · · · · · · · · · ·</p>
+</details>
+<!-- /MODEL:deformer.md -->
 <!-- MODEL:muscriptor.md -->
 <details id="muscriptor">
 <summary>MuScriptor</summary>
@@ -2293,7 +2378,6 @@ This list is continuously evolving. If you have any models to add or updates to 
 [tool-type-weights]: https://img.shields.io/badge/Weights-informational?style=flat-square "Weights"
 [tool-type-toolkit]: https://img.shields.io/badge/Toolkit-inactive?style=flat-square "Toolkit"
 [tool-author-behailut]: https://img.shields.io/badge/Behailut-blue?style=flat-square "Behailut"
-[tool-author-bornsaint]: https://img.shields.io/badge/BornSaint-blue?style=flat-square "BornSaint"
 [tool-author-comfy-org]: https://img.shields.io/badge/Comfy--Org-blue?style=flat-square "Comfy-Org"
 [tool-author-danielmarius]: https://img.shields.io/badge/DanielMarius-blue?style=flat-square "DanielMarius"
 [tool-author-fluidinference]: https://img.shields.io/badge/FluidInference-blue?style=flat-square "FluidInference"
@@ -2308,6 +2392,7 @@ This list is continuously evolving. If you have any models to add or updates to 
 [tool-author-t8mars]: https://img.shields.io/badge/T8mars-blue?style=flat-square "T8mars"
 [tool-author-themindexpansionnetwork]: https://img.shields.io/badge/TheMindExpansionNetwork-blue?style=flat-square "TheMindExpansionNetwork"
 [tool-author-akbargherbal]: https://img.shields.io/badge/akbargherbal-blue?style=flat-square "akbargherbal"
+[tool-author-annahahn]: https://img.shields.io/badge/annahahn-blue?style=flat-square "annahahn"
 [tool-author-atomtanstudio]: https://img.shields.io/badge/atomtanstudio-blue?style=flat-square "atomtanstudio"
 [tool-author-audio-cpp]: https://img.shields.io/badge/audio--cpp-blue?style=flat-square "audio-cpp"
 [tool-author-becausereasons]: https://img.shields.io/badge/becausereasons-blue?style=flat-square "becausereasons"

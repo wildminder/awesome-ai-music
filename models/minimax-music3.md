@@ -23,7 +23,6 @@ MiniMax Music 3 is a high-performance music generation model for creating comple
 - Particle Sliders | Concept slider | https://huggingface.co/ntc-ai/minimax-music3-particle-sliders
 - Native Pack | GGUF | https://huggingface.co/echomom/echomom-minimax-music3-native
 - Composer 5.7B Distilled | Weights | https://huggingface.co/Mothersuperior/minimax-music3-composer-5.7b-distilled
-- Latent Refiner v0.10 | Refiner | https://huggingface.co/BornSaint/minimax-music3-latent-refiner-v0.10
 - Suno Reggae V1 | LoRA | https://huggingface.co/bghira/minimax-music-suno-reggae-rank128-v1
 - Suno Reggae V2 | LoRA | https://huggingface.co/bghira/minimax-music-suno-reggae-rank128-v2
 - Suno Reggae H3 | LoRA | https://huggingface.co/bghira/minimaxh3-suno-reggae-rank128

@@ -33,6 +33,7 @@ The most powerful local music generation model outperforming most commercial alt
 - Trance / Eurodance | LoRA | https://huggingface.co/SpaceGhost/ace-step-1.5-trance-eurodance-lora
 - Ambient / Downtempo (XL SFT) | LoRA | https://huggingface.co/LouisAmas/acestep-1.5-xl-sft-lora-ambient-downtempo
 - 90s Trance (XL SFT) | LoRA | https://huggingface.co/LouisAmas/acestep-1.5-xl-sft-lora-90s-trance
+- Comfy LoRA Archive | LoRA | https://huggingface.co/annahahn/ace-step-1.5-comfy-loras
 
 ## Features
 
