@@ -2332,6 +2332,7 @@ Audio-language models (ALMs) — large audio-language and audio-reasoning specia
 Community-maintained leaderboards for tracking and comparing music generation models.
 
 - [Artificial Analysis — Music Leaderboard](https://artificialanalysis.ai/music/leaderboard) — Elo-based arena for music generation systems, ranking models on prompt fidelity, audio quality, and genre coverage.
+- [2026 AI Audio Provenance & False-Positive Benchmark](https://github.com/VoxErase/ai-audio-provenance-benchmark-2026) — Empirical 120-clip CC-BY-4.0 benchmark across generative music stems, hybrid vocals, and studio microphones with an MIT Python 3.8+ container and Nyquist-cutoff inspector.
 
 <p align="center">≋≋≋≋≋≋≋≋≋≋≋≋≋≋</p>
 
