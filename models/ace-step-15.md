@@ -34,6 +34,7 @@ The most powerful local music generation model outperforming most commercial alt
 - Ambient / Downtempo (XL SFT) | LoRA | https://huggingface.co/LouisAmas/acestep-1.5-xl-sft-lora-ambient-downtempo
 - 90s Trance (XL SFT) | LoRA | https://huggingface.co/LouisAmas/acestep-1.5-xl-sft-lora-90s-trance
 - Comfy LoRA Archive | LoRA | https://huggingface.co/annahahn/ace-step-1.5-comfy-loras
+- MIDI Singing Pilot (XL 25Hz) | LoRA | https://huggingface.co/laion/ACE-Step-1.5-XL-25Hz-MIDI-Singing-LoRA-Pilot
 
 ## Features
 

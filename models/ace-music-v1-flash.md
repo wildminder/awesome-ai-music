@@ -17,6 +17,11 @@ ACE Music V1 Flash is the local-inference edition of ACE Music v1, built from Qw
 - HFSpaces: https://huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash
 - Website: https://acemusic.ai/acemusic-v1-flash/
 
+## Tools
+
+- Hissyfilter | Refiner | https://huggingface.co/mcnameface/ACE-Music-v1-Flash-hissyfilter
+- MS2 Latent Encoder | Encoder | https://huggingface.co/mcnameface/ACE-Music-v1-Flash-MS2-Latent-Encoder
+
 ## Features
 
 - music_gen: yes

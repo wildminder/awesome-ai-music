@@ -21,6 +21,7 @@
 
 | Model | Music Gen | Input Modalities | Streaming | Languages | License |
 | :--- | :---: | :---: | :---: | :--- | :--- |
+| [ShiKuang](#shikuang) | ✅ | text, melody, bass | ❌ | - | ![MIT][license-mit] |
 | [ACE Music V1 Flash](#ace-music-v1-flash) | ✅ | text, lyrics | ✅ | 30 | ![ACE Music Flash][license-ace-music-flash] |
 | [Magenta RealTime 3](#magenta-realtime-3) | ✅ | live audio, text | ✅ | - | ![Apache 2.0][license-apache-2.0]<br>![CC BY 4.0][license-cc-by-4.0] |
 | [YuE2-RS-FTW 4.6B](#yue2-rs-ftw-4-6b) | ✅ | lyrics, style prompt | ❌ | 9 | ![CC BY-NC-SA 4.0][license-cc-by-nc-sa-4.0] |
@@ -54,6 +55,47 @@
 | [Music Flamingo](#music-flamingo) | ❌ | audio | ❌ | - | ![Apache 2.0][license-apache-2.0] |
 | [SoulX-Singer](#soulx-singer-music) | ✅ | text | ❌ | Zh/En/Yue | ![Apache 2.0][license-apache-2.0] |
 
+<!-- MODEL:shikuang.md -->
+<details id="shikuang">
+<summary>ShiKuang</summary>
+
+### ShiKuang
+
+**Description:** ShiKuang is a hierarchical **symbolic** music generator — it writes MIDI note events, not audio — built around the observation that doubling a melody in unison doubles the number of note-wise decoding steps without adding an onset. Instead of emitting every note in sequence, it plans each onset autoregressively and generates the simultaneous notes of that onset in parallel by masked diffusion: a supplied melody or bass guides the first pass, and later passes let already-sampled notes guide one another. On four corpora the unconditional model reaches a mean 0.8968 onset accuracy and 4.56 FMD, beating REMI (0.8664 / 6.40), MMT (0.7852 / 67.14) and Amadeus (0.8743 / 14.02) while decoding 89.5 notes per second in a single pass — 4.9× the throughput of REMI. With the same temporal backbone, one pass improves consonance over a parallel Transformer by 9.4 percentage points for a supplied melody and 9.6 for a supplied bass. The text-conditioned variant adds a frozen Flan-T5-Base encoder trained on MidiCaps (151k tracks): on 500 paired captions, one-pass Text-ShiKuang includes every requested instrument in 70.2% of arrangements against 26.0% for eight-pass Amadeus-S, and a blinded audio-LLM judge ranks it first in both text alignment and musical quality across three judge families. Five checkpoints are released as pure FP32 inference weights (no optimizer state) at their validation minimum: four 127M unconditional models (SOD orchestral, LakhClean multi-track, POP909 and Pop1k7 pop piano) and the 164M Text-ShiKuang model. Code and weights are MIT-licensed; the training corpora keep their own academic licenses.
+
+**Release Date:** December 23, 2026
+
+| Feature | Value |
+|---------|-------|
+| **Music Gen** | ✅ |
+| **Musical Notation** | ✅ |
+| **Text To Music** | ✅ |
+| **Instrument Control** | ✅ |
+| **Streaming** | ❌ |
+| **Input Modalities** | text caption, melody or bass prompt, unconditional |
+| **Output** | MIDI (symbolic only, no audio) |
+| **License** | ![MIT][license-mit] |
+| **Parameters** | 127M (four unconditional checkpoints), 164M + frozen Flan-T5-Base (Text-ShiKuang) |
+| **Architecture** | onset-level autoregressive temporal backbone + masked discrete diffusion over simultaneous notes |
+| **Checkpoints** | shikuang-sod-127m, shikuang-lakhclean-127m, shikuang-pop909-127m, shikuang-pop1k7-127m, text-shikuang-midicaps-164m |
+| **Training Data** | SOD orchestral, LakhClean, POP909, Pop1k7, MidiCaps (151k captions) |
+| **Benchmark** | 0.8968 mean OA (T=1) and 4.56 FMD (T=2) across four corpora; 82.30% instrument F1 / 68.0% exact coverage on MidiCaps text-to-MIDI |
+| **Throughput** | 89.5 notes per second per pass, 4.9x REMI |
+| **Publication** | arXiv 2612.39052, 2026 |
+| **Code License** | MIT |
+
+**Features:** Making polyphony parallel inside a single decoding step: the temporal backbone stays autoregressive across onsets while masked diffusion fills in every simultaneous note at once, which removes the note-by-note redundancy of unison and chordal writing and gives a 4.9× throughput gain plus a 9+ point consonance improvement over a parallel Transformer at the same backbone.
+
+**Links:**
+[![HuggingFace][link-huggingface]](https://huggingface.co/LiZesheng/ShiKuang)
+[![GitHub][link-github]](https://github.com/LIZESHENG13/ShiKuang)
+[![arXiv][link-arxiv]](https://arxiv.org/abs/2612.39052)
+[![Demo][link-demo]](https://lizesheng13.github.io/ShiKuang/)
+
+
+<p align="center">· · · · · · · · · · · · · ·</p>
+</details>
+<!-- /MODEL:shikuang.md -->
 <!-- MODEL:ace-music-v1-flash.md -->
 <details id="ace-music-v1-flash">
 <summary>ACE Music V1 Flash</summary>
@@ -88,6 +130,14 @@
 [![GitHub][link-github]](https://github.com/ACE-Music/ACE-Music-V1-Flash)
 [![HFSpaces][link-hfspaces]](https://huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash)
 [![Website][link-website]](https://acemusic.ai/acemusic-v1-flash/)
+
+
+**Additional Tools:**
+
+| Tool | Type | Author |
+|------|------|--------|
+| Hissyfilter | ![Refiner][tool-type-refiner] | [![mcnameface][tool-author-mcnameface]](https://huggingface.co/mcnameface/ACE-Music-v1-Flash-hissyfilter) |
+| MS2 Latent Encoder | ![Encoder][tool-type-encoder] | [![mcnameface][tool-author-mcnameface]](https://huggingface.co/mcnameface/ACE-Music-v1-Flash-MS2-Latent-Encoder) |
 
 
 <p align="center">· · · · · · · · · · · · · ·</p>
@@ -1058,6 +1108,7 @@
 | Ambient / Downtempo (XL SFT) | ![LoRA][tool-type-lora] | [![LouisAmas][tool-author-louisamas]](https://huggingface.co/LouisAmas/acestep-1.5-xl-sft-lora-ambient-downtempo) |
 | 90s Trance (XL SFT) | ![LoRA][tool-type-lora] | [![LouisAmas][tool-author-louisamas]](https://huggingface.co/LouisAmas/acestep-1.5-xl-sft-lora-90s-trance) |
 | Comfy LoRA Archive | ![LoRA][tool-type-lora] | [![annahahn][tool-author-annahahn]](https://huggingface.co/annahahn/ace-step-1.5-comfy-loras) |
+| MIDI Singing Pilot (XL 25Hz) | ![LoRA][tool-type-lora] | [![laion][tool-author-laion]](https://huggingface.co/laion/ACE-Step-1.5-XL-25Hz-MIDI-Singing-LoRA-Pilot) |
 
 
 <p align="center">· · · · · · · · · · · · · ·</p>
@@ -1841,6 +1892,7 @@ Audio-language models (ALMs) — large audio-language and audio-reasoning specia
 | Model | Use Case | Input | Audio Length | Base Model | License |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [LvW-DeCrackle](#lvw-decrackle) | vinyl and tape restoration | stereo audio | streaming | custom | ![Apache 2.0][license-apache-2.0] |
+| [Stem Fission](#stem-fission) | 4-stem source separation | stereo audio | full songs | PupuM2D | ![MIT][license-mit] |
 | [DeFormer](#deformer) | 12-stem source separation | stereo audio | full songs | custom DeFormer | ![CC BY-NC 4.0][license-cc-by-nc-4.0] |
 | [MuScriptor](#muscriptor) | multi-instrument music transcription | full-mix audio | long | custom Mirelo + Kyutai + IRCAM | ![CC BY-NC 4.0][license-cc-by-nc-4.0] |
 | [TinyMU](#tinymu) | music caption + QA | audio + text | short | from-scratch 229M | ![Unknown][license-unknown] |
@@ -1894,6 +1946,47 @@ Audio-language models (ALMs) — large audio-language and audio-reasoning specia
 <p align="center">· · · · · · · · · · · · · ·</p>
 </details>
 <!-- /MODEL:lvw-decrackle.md -->
+<!-- MODEL:stem-fission.md -->
+<details id="stem-fission">
+<summary>Stem Fission</summary>
+
+### Stem Fission
+
+**Description:** Stem Fission is Meta FAIR's music source separation model. Rather than training a separator purely on mixtures paired with isolated stems — a scarce resource — it conditions the separator on features extracted from **PupuM2D**, a self-supervised music foundation model pre-trained on millions of songs without access to isolated stems, and bridges the gap between stem-labelled datasets and large-scale unlabeled music. The paper runs single-variable ablations across conditioning backbones, encoder scale, spectral front ends, band counts, transformer geometry and temporal context to isolate the design choices that govern separation quality. On the standard MUSDB18-HQ four-stem benchmark it reaches **14.97 dB average cSDR** (15.30 vocals, 16.84 drums, 15.68 bass, 12.05 other; 14.48 dB under the strictest joint museval protocol), state of the art on every stem at release, and human listeners rate the outputs as highly as ground-truth stems on average. Three checkpoints ship: `v1-Large` (1034M parameters, 4.1 GB, 7 GB bf16 VRAM, the default), `v1-Small` (444M, 1.8 GB, 4 GB VRAM, roughly 40× faster for on-device use) and `dereverb-v1-Large` (909M, takes isolated vocals and returns vocals plus reverb). Songs are processed in 8-second overlapping chunks with a quality setting (`medium` / `high` / `highest`) trading passes and overlap for speed; `v1-Large` runs one network per stem so separating only vocals, bass or drums costs a third of the time, while `v1-Small` separates everything jointly. Code and weights are MIT-licensed; the audio encoders derive from PupuM2D, also MIT.
+
+**Release Date:** December 17, 2026
+
+| Feature | Value |
+|---------|-------|
+| **Use Case** | 4-stem music source separation and vocal dereverb |
+| **Input** | mono or stereo audio at any sample rate |
+| **Output** | vocals, drums, bass, other (v1); vocals, reverb (dereverb-v1-Large) |
+| **Audio Length** | full songs, 8-second overlapping chunks |
+| **Base Model** | PupuM2D self-supervised music encoder |
+| **Parameters** | 1034M v1-Large / 444M v1-Small / 909M dereverb-v1-Large |
+| **Vram** | 7 GB at bf16 for Large, 4 GB for Small |
+| **Storage** | 4.1 GB Large / 1.8 GB Small / 3.6 GB dereverb |
+| **Quality Presets** | medium, high, highest (1, 3, 3 passes; 2, 2, 4 chunks per sample) |
+| **Benchmark** | 14.97 dB mean cSDR on MUSDB18-HQ, 14.48 dB under joint museval |
+| **Music Gen** | ❌ |
+| **Music Understanding** | ✅ |
+| **Track Separation** | ✅ |
+| **Publication** | arXiv 2612.27694, 2026 |
+| **Code License** | MIT |
+| **Weights License** | MIT |
+
+**Features:** Conditions a separator on embeddings from a self-supervised music foundation model trained on millions of songs without isolated stems, turning the vast corpus of mixed audio into separation supervision and, after systematic single-variable ablations, setting a new state of the art on every MUSDB18-HQ stem.
+
+**Links:**
+[![HuggingFace][link-huggingface]](https://huggingface.co/facebook/stem-fission)
+[![GitHub][link-github]](https://github.com/facebookresearch/stem-fission)
+[![arXiv][link-arxiv]](https://arxiv.org/abs/2612.27694)
+[![Website][link-website]](https://stemfission.com/)
+
+
+<p align="center">· · · · · · · · · · · · · ·</p>
+</details>
+<!-- /MODEL:stem-fission.md -->
 <!-- MODEL:deformer.md -->
 <details id="deformer">
 <summary>DeFormer</summary>
@@ -2342,12 +2435,12 @@ This list is continuously evolving. If you have any models to add or updates to 
 *Last Updated: December 2026*
 
 <!-- MARKDOWN LINKS & IMAGES -->
+[license-mit]: https://img.shields.io/badge/MIT-green?style=flat-square&logo=openldap "MIT"
 [license-ace-music-flash]: https://img.shields.io/badge/ACE_Music_Flash-orange?style=flat-square "ACE Music Flash"
 [license-apache-2.0]: https://img.shields.io/badge/Apache_2.0-green?style=flat-square&logo=apache "Apache 2.0"
 [license-cc-by-4.0]: https://img.shields.io/badge/CC_BY_4.0-green?style=flat-square&logo=creativecommons "CC BY 4.0"
 [license-cc-by-nc-sa-4.0]: https://img.shields.io/badge/CC_BY--NC--SA_4.0-orange?style=flat-square&logo=creativecommons "CC BY-NC-SA 4.0"
 [license-cc-by-nc-4.0]: https://img.shields.io/badge/CC_BY--NC_4.0-orange?style=flat-square&logo=creativecommons "CC BY-NC 4.0"
-[license-mit]: https://img.shields.io/badge/MIT-green?style=flat-square&logo=openldap "MIT"
 [license-minimax-community]: https://img.shields.io/badge/MiniMax_Comm-orange?style=flat-square "MiniMax Comm"
 [license-stability-ai]: https://img.shields.io/badge/Stability_AI-informational?style=flat-square&logo=stability "Stability AI"
 [license-unknown]: https://img.shields.io/badge/Unknown-lightgrey?style=flat-square "Unknown"
@@ -2409,7 +2502,9 @@ This list is continuously evolving. If you have any models to add or updates to 
 [tool-author-goldhub]: https://img.shields.io/badge/goldhub-blue?style=flat-square "goldhub"
 [tool-author-guey-khala-mari]: https://img.shields.io/badge/guey--khala--mari-blue?style=flat-square "guey-khala-mari"
 [tool-author-jamespetts]: https://img.shields.io/badge/jamespetts-blue?style=flat-square "jamespetts"
+[tool-author-laion]: https://img.shields.io/badge/laion-blue?style=flat-square "laion"
 [tool-author-m-a-p]: https://img.shields.io/badge/m--a--p-blue?style=flat-square "m-a-p"
+[tool-author-mcnameface]: https://img.shields.io/badge/mcnameface-blue?style=flat-square "mcnameface"
 [tool-author-mikkel]: https://img.shields.io/badge/mikkel-blue?style=flat-square "mikkel"
 [tool-author-molbal]: https://img.shields.io/badge/molbal-blue?style=flat-square "molbal"
 [tool-author-monsterovich]: https://img.shields.io/badge/monsterovich-blue?style=flat-square "monsterovich"
